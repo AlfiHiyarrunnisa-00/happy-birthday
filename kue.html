@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kue</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kue { position: relative; width: 200px; height: 170px; flex-shrink: 0; }
+    .bolu { position: absolute; left: 0; bottom: 0; width: 200px; height: 80px; background: #fff8f0; border-top: 20px solid #f4a6b8; border-radius: 14px; }
+    .lilin { position: absolute; left: 94px; bottom: 100px; width: 12px; height: 45px; background: #ffd166; }
+    .api { position: absolute; left: 91px; bottom: 145px; width: 18px; height: 25px; background: #ff9f1c; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; }
+    #tiup:checked ~ .kue .api { display: none; }
+    label.tombol { cursor: pointer; }
+    .konfeti { position: fixed; top: -20px; width: 9px; height: 14px; pointer-events: none; animation: jatuh 3s linear forwards; }
+    @keyframes jatuh { to { transform: translateY(110vh) rotate(720deg); } }
+  </style>
+</head>
+<body class="dua">
+    <div class="bg">
+    <span>-`♡´- </span><span>⋆˚✿˖°</span><span>-`♡´-</span><span>⋆˚✿˖°</span>
+    <span>-`♡´-</span><span>⋆˚✿˖°</span><span>-`♡´-</span><span>⋆˚✿˖°</span>
+  </div>
+  <input type="checkbox" id="tiup" hidden>
+  <div class="kue">
+    <div class="api"></div>
+    <div class="lilin"></div>
+    <div class="bolu"></div>
+  </div>
+  <label for="tiup" class="tombol">Tiup lilin</label>
+  <a class="tombol" href="menu.html">Kembali</a>
+
+  <script>
+    document.getElementById('tiup').onchange = (e) => {
+      if (!e.target.checked) return;
+      for (let i = 0; i < 100; i++) {
+        const k = document.createElement('i');
+        k.className = 'konfeti';
+        k.style.left = Math.random() * 100 + 'vw';
+        k.style.background = `hsl(${Math.random() * 360}, 90%, 65%)`;
+        k.style.animationDelay = Math.random() * 1.5 + 's';
+        document.body.append(k);
+        k.onanimationend = () => k.remove();
+      }
+    };
+  </script>
+  <style>
+  .yey {
+    position: fixed;
+    padding: 10px 18px;
+    background: #fff8f0;
+    color: #8c1616;
+    font: bold 20px 'Courier New', monospace;
+    border-radius: 50px;
+    pointer-events: none;
+    opacity: 0;
+    animation: pop 1.8s ease forwards;
+  }
+  @keyframes pop {
+    0%   { opacity: 0; transform: scale(0.3); }
+    25%  { opacity: 1; transform: scale(1.15); }
+    70%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(-60px); }
+  }
+</style>
+
+<script>
+  document.getElementById('tiup').addEventListener('change', (e) => {
+    if (!e.target.checked) return;
+    const kata = ['Yeyy!', 'HABEDEE!', 'DINDUN!', 'TUAA!'];
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('div');
+      b.className = 'yey';
+      b.textContent = kata[i % kata.length];
+      b.style.left = Math.random() * 80 + 5 + 'vw';
+      b.style.top = Math.random() * 75 + 5 + 'vh';
+      b.style.animationDelay = i * 0.2 + 's';
+      document.body.append(b);
+      b.onanimationend = () => b.remove();
+    }
+  });
+</script>
+<script src="lagu.js"></script>
+</body>
+</html>

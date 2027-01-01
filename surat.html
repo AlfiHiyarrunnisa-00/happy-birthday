@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surat</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="surat.css">
+</head>
+<body class="dua">
+<div class="bg">
+    <span>-`♡´- </span><span>⋆˚✿˖°</span><span>-`♡´-</span><span>⋆˚✿˖°</span>
+    <span>-`♡´-</span><span>⋆˚✿˖°</span><span>-`♡´-</span><span>⋆˚✿˖°</span>
+  </div>
+  <div class="surat" id="surat"></div>
+  <a class="tombol" href="menu.html">Kembali</a>
+
+  <script>
+    const pesan = `habede habede dinda, semoga panjang umur, sehat selalu, semoga di tahun ini dindin selalu di kasih kebahagian, semua keinginan dinda tercapai. kalo misalnya ada apa apa bilang aja ke aku, makasih juga sudah mendengar yappingan aku selama ini yaw,aku doain juga di semester semester kedepannya nilai sama ipk kamu terus nambah dan gede. maap nih web nya kek simpel banget soalnya masih pemula di maap kan yah next year mungkin bakalan bagus doain yap din`;
+    const kotak = document.getElementById('surat');
+    let i = 0;
+    (function ketik() {
+      kotak.textContent = pesan.slice(0, ++i);
+      if (i < pesan.length) setTimeout(ketik, 60);
+    })();
+  </script>
+  <script src="lagu.js"></script>
+</body>
+</html>
