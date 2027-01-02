@@ -1,7 +1,7 @@
 body {
   margin: 0;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: #8c1616;
   box-sizing: border-box;
   padding-top: 80px;
@@ -229,34 +229,9 @@ body.dua h2 {
   h2{margin-bottom:40px !important}
   a.tombol{display:block !important;box-sizing:border-box;width:124px !important;
   margin:24px auto 0 !important;padding:12px 0 !important;text-align:center}
-html, body.dua {
-    height: auto !important;
-    min-height: 100%;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: auto !important;
-  }
-
-body.dua {
-  position: static !important;
-  display: block !important;
-  text-align: center;
-  padding-bottom: 40px;
-  }
-
-
-.bg {
-  position: fixed !important;
-  pointer-events: none;
-  }
-
-.album {
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
-  }
 
 .album img {
   max-width: 100%;
   height: auto;
   }
+.bg { pointer-events: none; }
